@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/Obstacle.gd" id="1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 22.0
+
+[node name="Fish" type="Area2D"]
+script = ExtResource("1")
+type = 2
+damage = 1
+points_value = 20
+destructible_by_dash = true
+destructible_by_shock = false
+
+[node name="Sprite2D" type="Polygon2D" parent="."]
+color = Color(0.9, 0.55, 0.15, 1)
+polygon = PackedVector2Array(-20, -10, 5, -14, 22, 0, 5, 14, -20, 10, -10, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_1")

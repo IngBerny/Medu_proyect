@@ -1,15 +1,13 @@
 name: Build Android APK
 
-# Se ejecuta cada vez que subes cambios a la rama "main"
 on:
   push:
     branches: [ "main" ]
-  workflow_dispatch: {}   # también permite ejecutarlo manualmente desde la pestaña Actions
+  workflow_dispatch: {}
 
 jobs:
   build-android:
     runs-on: ubuntu-latest
-    # Imagen de docker que ya trae Godot 4 + plantillas de exportación + Android SDK preconfigurado
     container:
       image: barichello/godot-ci:4.3
     steps:
@@ -18,21 +16,24 @@ jobs:
         with:
           lfs: true
 
-      - name: Preparar carpeta de export_presets si no existe
+      - name: Preparar plantillas y configuracion de Android
         run: |
-          mkdir -p ~/.local/share/godot/export_templates
-          mkdir -p ~/.config/godot
+          mkdir -v -p ~/.local/share/godot/export_templates/
+          mkdir -v -p ~/.config/
+          mv /root/.config/godot ~/.config/godot
+          mv /root/.local/share/godot/export_templates/4.3.stable ~/.local/share/godot/export_templates/4.3.stable
+          echo 'export/android/java_sdk_path = "/usr/lib/jvm/java-17-openjdk-amd64"' >> ~/.config/godot/editor_settings-4.3.tres
 
       - name: Generar/actualizar el import de recursos
         run: |
           godot --headless --editor --quit || true
 
-      - name: Exportar APK de depuración (debug, firmado con keystore de prueba)
+      - name: Exportar APK de depuracion
         run: |
           mkdir -p build/android
           godot --headless --export-debug "Android" build/android/medu.apk
 
-      - name: Subir el APK como artefacto descargable
+      - name: Subir APK como artefacto descargable
         uses: actions/upload-artifact@v4
         with:
           name: el-ataque-del-medu-apk

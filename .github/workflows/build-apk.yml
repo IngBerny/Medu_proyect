@@ -26,12 +26,13 @@ jobs:
 
       - name: Generar/actualizar el import de recursos
         run: |
-          godot --headless --editor --quit || true
+          godot --headless --editor --quit --verbose
+          godot --headless --editor --quit --verbose
 
       - name: Exportar APK de depuracion
         run: |
           mkdir -p build/android
-          godot --headless --export-debug "Android" build/android/medu.apk
+          godot --headless --verbose --export-debug "Android" build/android/medu.apk
 
       - name: Subir APK como artefacto descargable
         uses: actions/upload-artifact@v4
